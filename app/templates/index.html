@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness Maxxing ✨</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+<body>
+
+    <div class="bg-blur bg-1"></div>
+    <div class="bg-blur bg-2"></div>
+    <div class="bg-blur bg-3"></div>
+
+    <div class="page">
+
+        <header class="hero">
+            <div class="badge">AI Awareness Reel Generator</div>
+
+            <h1>
+                Turn awareness messages into
+                <span>beautiful AI-generated reels</span>
+            </h1>
+
+            <p>
+                Predict category, generate narration, subtitles, music,
+                and create a polished awareness campaign video automatically.
+            </p>
+        </header>
+
+        <main class="card">
+
+            {% if error %}
+                <div class="error-box">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                id="reel-form"
+            >
+                <div class="form-group">
+                    <label for="message">
+                        Awareness Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Type your awareness message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Select Video Source
+                    </label>
+
+                    <div class="toggle-group">
+                        <label class="toggle-option">
+                            <input
+                                type="radio"
+                                name="video_source"
+                                value="youtube"
+                                onclick="toggleSource()"
+                                required
+                            >
+                            <span>🎬 YouTube URL</span>
+                        </label>
+
+                        <label class="toggle-option">
+                            <input
+                                type="radio"
+                                name="video_source"
+                                value="local"
+                                onclick="toggleSource()"
+                            >
+                            <span>📁 Upload Video</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div
+                    id="youtube-box"
+                    class="form-group hidden"
+                >
+                    <label for="youtube_url">
+                        YouTube Video URL
+                    </label>
+
+                    <input
+                        type="text"
+                        id="youtube_url"
+                        name="youtube_url"
+                        placeholder="https://youtube.com/watch?v=..."
+                    >
+                </div>
+
+                <div
+                    id="local-box"
+                    class="form-group hidden"
+                >
+                    <label for="video_file">
+                        Upload Video
+                    </label>
+
+                    <div class="upload-box">
+                        <input
+                            type="file"
+                            id="video_file"
+                            name="video_file"
+                            accept="video/*"
+                        >
+
+                        <p>
+                            Drag & drop or choose a video file ✨
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="generate-btn"
+                    id="generate-btn"
+                >
+                    Generate Awareness Reel ✨
+                </button>
+            </form>
+
+            <div
+                class="loading hidden"
+                id="loading-screen"
+            >
+                <div class="spinner"></div>
+
+                <h3>Creating your awareness reel...</h3>
+
+                <p>
+                    AI is generating narration, subtitles,
+                    editing video, and adding music.
+                </p>
+            </div>
+
+            {% if category %}
+                <section class="result-card">
+                    <div class="result-badge">
+                        Predicted Category
+                    </div>
+
+                    <h2>
+                        {{ category.replace("_", " ").title() }}
+                    </h2>
+
+                    <video controls>
+                        <source
+                            src="{{ url_for('static', filename=video_path.replace('static/', '')) }}"
+                            type="video/mp4"
+                        >
+                    </video>
+                </section>
+            {% endif %}
+
+        </main>
+
+    </div>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+</html>
